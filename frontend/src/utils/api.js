@@ -1,0 +1,11 @@
+import axios from "axios";
+const api = axios.create({ baseURL: "/api" });
+export const analyzeError = (formData) => api.post("/chat", formData, { headers: { "Content-Type": "multipart/form-data" } }).then(r => r.data);
+export const getChatHistory = (sid) => api.get(`/chat/history/${sid}`).then(r => r.data);
+export const clearChatHistory = (sid) => api.delete(`/chat/history/${sid}`).then(r => r.data);
+export const getAllErrors = () => api.get("/errors").then(r => r.data);
+export const createError = (p) => api.post("/errors", p).then(r => r.data);
+export const updateError = (id, p) => api.put(`/errors/${id}`, p).then(r => r.data);
+export const deleteError = (id) => api.delete(`/errors/${id}`).then(r => r.data);
+export const checkHealth = () => api.get("/health").then(r => r.data);
+export default api;
